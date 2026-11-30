@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese Verb Forms — Positive & Negative Practice</title>
+<style>
+:root { --ink:#24334e; --muted:#69778b; --coral:#e85f73; --coral-dark:#c8445c; --soft:#fff7f5; --lilac:#f3f0ff; --line:#e9e7ee; font-family: "Avenir Next", "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; color:var(--ink); }
+* { box-sizing:border-box; }
+body { min-height:100vh; margin:0; padding:40px 16px 60px; background: radial-gradient(circle at 4% 9%,#ffe3df 0, transparent 31%), radial-gradient(circle at 91% 83%,#e5e0ff 0, transparent 29%), #f7f5f4; }
+body::before { content:""; position:fixed; top:9%; left:4%; width:62px; height:62px; border-radius:50%; background:#ffd2cc; filter:blur(2px); opacity:.36; pointer-events:none; }
+main { max-width:680px; margin:0 auto; background:#fff; border-radius:28px; overflow:hidden; border:1px solid #f0e6e7; box-shadow:0 24px 75px rgba(38,41,82,.10),0 2px 12px rgba(38,41,82,.04); }
+header { padding:34px 42px 32px; background:linear-gradient(115deg,#273b62,#34365f 75%,#4a365f); position:relative; overflow:hidden; border-bottom:6px solid #f58c8f; }
+header::before { content:""; position:absolute; width:220px; height:220px; right:-66px; top:-104px; border:34px solid rgba(255,255,255,.045); border-radius:50%; }
+header::after { content:"✿"; position:absolute; right:42px; bottom:-24px; color:#ffb2b1; opacity:.24; font-size:135px; line-height:1; transform:rotate(-15deg); }
+h1 { position:relative; z-index:1; margin:0; color:white; max-width:480px; font-size:clamp(1.55rem,4.3vw,2.05rem); font-weight:800; line-height:1.25; letter-spacing:-.035em; }
+#exercise { padding:34px 42px 42px; }
+.instruction { margin:0 0 25px; max-width:510px; color:#637088; font-size:.99rem; line-height:1.7; }
+.tracker { display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+.progress { font-size:.87rem; font-weight:800; letter-spacing:.08em; color:#d45c6b; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.track { flex:1; height:8px; border-radius:20px; background:#f3e6ea; overflow:hidden; }
+.track-fill { height:100%; width:5%; border-radius:20px; background:linear-gradient(90deg,#ec6474,#f7a08d); transition:width .35s ease; }
+.word-card { position:relative; display:flex; flex-direction:column; gap:14px; justify-content:center; align-items:center; min-height:173px; padding:26px; margin-bottom:26px; border:1px solid #f6d6d8; border-radius:23px; background:radial-gradient(circle at 90% 15%,#fff1ef 0,transparent 40%),linear-gradient(140deg,#fffaf6 0,#fff4f6 100%); overflow:hidden; }
+.word-card::before { content:""; position:absolute; left:-43px; bottom:-66px; border:18px solid #fbe1e1; border-radius:50%; width:130px; height:130px; opacity:.55; }
+.word-card::after { content:"✿"; position:absolute; top:12px; right:27px; color:#f2bdba; font-size:35px; transform:rotate(-20deg); }
+.polarity-badge { position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px; padding:7px 15px; border-radius:100px; font-weight:850; font-size:.82rem; letter-spacing:.07em; text-transform:uppercase; border:1px solid; }
+.polarity-badge.positive { background:#e7f5f1; border-color:#b6e4d6; color:#15735d; }
+.polarity-badge.negative { background:#fff0f0; border-color:#f6b8c3; color:#af3a59; }
+.verb { position:relative; z-index:1; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif; font-size:clamp(3rem,9vw,4.5rem); font-weight:800; letter-spacing:.07em; line-height:1.25; color:#25395e; text-shadow:0 3px 0 rgba(255,255,255,.9); overflow-wrap:anywhere; text-align:center; animation:fade-in .3s ease; }
+label { display:block; font-size:.89rem; font-weight:800; margin:20px 0 9px; color:#394762; }
+label span { color:#9b94a4; font-weight:500; }
+input { -webkit-appearance:none; appearance:none; display:block; width:100%; border:1.5px solid #e1e3ec; border-radius:14px; background:#fcfcfe; outline:none; padding:15px 17px; font-family:inherit; font-size:1.2rem; color:#253452; transition:border-color .2s, box-shadow .2s, background .2s; }
+input::placeholder { color:#a3aabd; }
+input:hover { border-color:#bfc4d7; }
+input:focus { border-color:#ed7183; background:white; box-shadow:0 0 0 4px rgba(232,95,115,.13); }
+input:disabled { background:#f5f7f7; color:#657186; }
+.actions { display:flex; gap:11px; flex-wrap:wrap; margin-top:26px; }
+button { -webkit-appearance:none; appearance:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent; border:0; border-radius:13px; padding:14px 23px; min-height:49px; font:inherit; font-size:.96rem; font-weight:800; cursor:pointer; color:white; background:linear-gradient(130deg,#ef6e7c,#d94f70); box-shadow:0 7px 17px rgba(225,86,105,.19); transition:transform .15s, box-shadow .15s, filter .15s; }
+button:not(:disabled):hover { transform:translateY(-2px); box-shadow:0 10px 20px rgba(225,86,105,.24); }
+button:not(:disabled):active { transform:translateY(0); }
+button:focus-visible { outline:3px solid #5069a0; outline-offset:3px; }
+button:disabled { cursor:default; opacity:.46; box-shadow:none; }
+button.secondary { background:#eaeef6; color:#384768; box-shadow:none; }
+button.secondary:not(:disabled):hover { background:#dfe5f2; box-shadow:none; }
+.feedback { min-height:25px; margin-top:20px; color:#5d6d84; line-height:1.5; font-size:.95rem; }
+.feedback.correct,.feedback.incorrect { padding:12px 14px; border-radius:12px; border:1px solid; }
+.feedback.correct { background:#eef9f2; border-color:#cdebd6; color:#21704c; }
+.feedback.incorrect { background:#fff2f1; border-color:#f4cfcc; color:#a23f4d; }
+.hidden { display:none !important; }
+#finish { padding:38px 42px 45px; }
+#summary { font-size:1.12rem; line-height:1.8; background:#fff6f4; padding:23px; border-radius:16px; border:1px solid #f7e0df; }
+@keyframes fade-in { from { opacity:.45; transform:translateY(6px); } to {opacity:1; transform:translateY(0)} }
+@media(max-width:500px) { body { padding:18px 10px 34px; } main { border-radius:20px; } header { padding:28px 23px; } header::after {right:10px;} #exercise { padding:25px 22px 31px; } .word-card { min-height:150px; padding:20px; } #finish { padding:25px 22px; } .actions button {flex:1; padding:13px 12px;} }
+@media(prefers-reduced-motion:reduce){* {transition:none !important; animation:none !important;}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Japanese Verb Forms — Positive & Negative Practice</h1></header>
+<section id="exercise">
+<p class="instruction">Type the requested polite form in hiragana: Positive (～ます) or Negative (～ません). The English meaning is optional.</p>
+<div class="tracker"><div class="progress" id="progress">1 / 20</div><div class="track" aria-hidden="true"><div class="track-fill" id="progressFill"></div></div></div>
+<div class="word-card"><div id="polarity" class="polarity-badge positive" aria-live="polite">Positive · ～ます</div><div class="verb" id="dictionary" lang="ja">たべる</div></div>
+<label for="polite" id="politeLabel">Polite form — Positive (～ます)</label>
+<input type="text" id="polite" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in hiragana" aria-describedby="feedback">
+<label for="translation">English meaning of the verb <span>(optional)</span></label>
+<input type="text" id="translation" lang="en" autocomplete="off" spellcheck="false" placeholder="Type in English">
+<div class="actions"><button id="check" type="button">Check answer</button><button id="next" type="button" class="secondary" disabled>Next verb</button></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+</section>
+<section id="finish" class="hidden" aria-live="polite">
+<p id="summary"></p>
+<button id="restart" type="button">Practice again</button>
+</section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var verbs = [
+    {word:'たべる',polite:'たべます',meaning:'eat',alternatives:['eat']},
+    {word:'のむ',polite:'のみます',meaning:'drink',alternatives:['drink']},
+    {word:'みる',polite:'みます',meaning:'see / watch',alternatives:['see','watch','look','look at']},
+    {word:'きく',polite:'ききます',meaning:'listen / ask',alternatives:['listen','listen to','hear','ask']},
+    {word:'よむ',polite:'よみます',meaning:'read',alternatives:['read']},
+    {word:'かく',polite:'かきます',meaning:'write',alternatives:['write']},
+    {word:'はなす',polite:'はなします',meaning:'speak / talk',alternatives:['speak','talk']},
+    {word:'いく',polite:'いきます',meaning:'go',alternatives:['go']},
+    {word:'くる',polite:'きます',meaning:'come',alternatives:['come']},
+    {word:'かえる',polite:'かえります',meaning:'return / go home',alternatives:['return','go home','return home','go back']},
+    {word:'する',polite:'します',meaning:'do',alternatives:['do']},
+    {word:'ねる',polite:'ねます',meaning:'sleep / go to bed',alternatives:['sleep','go to bed']},
+    {word:'おきる',polite:'おきます',meaning:'wake up / get up',alternatives:['wake up','get up']},
+    {word:'あそぶ',polite:'あそびます',meaning:'play / hang out',alternatives:['play','hang out','have fun']},
+    {word:'まつ',polite:'まちます',meaning:'wait',alternatives:['wait','wait for']},
+    {word:'かう',polite:'かいます',meaning:'buy',alternatives:['buy','purchase']},
+    {word:'つかう',polite:'つかいます',meaning:'use',alternatives:['use']},
+    {word:'ならう',polite:'ならいます',meaning:'learn / take lessons',alternatives:['learn','take lessons','study under a teacher']},
+    {word:'べんきょうする',polite:'べんきょうします',meaning:'study',alternatives:['study']},
+    {word:'はたらく',polite:'はたらきます',meaning:'work',alternatives:['work']}
+  ];
+  function el(id) { return document.getElementById(id); }
+  function shuffled(items) {
+    var result = items.slice();
+    for (var i = result.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = result[i]; result[i] = result[j]; result[j] = temp;
+    }
+    return result;
+  }
+  function newRound() {
+    var signs = [], i, all = shuffled(verbs), out = [];
+    for (i = 0; i < verbs.length; i++) signs.push(i < verbs.length / 2 ? 'positive' : 'negative');
+    signs = shuffled(signs);
+    for (i = 0; i < all.length; i++) {
+      out.push({word:all[i].word, polite:all[i].polite, meaning:all[i].meaning,
+                alternatives:all[i].alternatives, polarity:signs[i]});
+    }
+    return out;
+  }
+  var round = newRound(), index = 0, firstTry = 0, attempts = 0;
+  function normalized(value) { return value.normalize ? value.normalize('NFKC') : value; }
+  function normalJapanese(value) { return normalized(value).replace(/[\s\u3000]/g, '').trim(); }
+  function normalEnglish(value) { return normalized(value).trim().toLowerCase().replace(/[.!?]+$/g, '').replace(/^to\s+/, '').replace(/\s+/g, ' '); }
+  function show() {
+    var v = round[index], positive = (v.polarity === 'positive');
+    el('polarity').className = 'polarity-badge ' + v.polarity;
+    el('polarity').textContent = positive ? 'Positive · ～ます' : 'Negative · ～ません';
+    el('politeLabel').textContent = positive ? 'Polite form — Positive (～ます)' : 'Polite form — Negative (～ません)';
+    el('progress').textContent = (index + 1) + ' / ' + round.length;
+    el('progressFill').style.width = (((index + 1) / round.length) * 100) + '%';
+    el('dictionary').textContent = v.word;
+    el('polite').value = ''; el('translation').value = '';
+    el('polite').disabled = false; el('translation').disabled = false;
+    el('check').disabled = false; el('next').disabled = true;
+    el('next').textContent = (index === round.length - 1) ? 'Finish' : 'Next verb';
+    el('feedback').textContent = ''; el('feedback').className = 'feedback';
+    attempts = 0;
+  }
+  function check() {
+    if (el('check').disabled) return;
+    var v = round[index], answer = normalJapanese(el('polite').value);
+    if (!answer) {
+      el('feedback').textContent = 'Enter the polite form first.';
+      el('feedback').className = 'feedback incorrect';
+      return;
+    }
+    attempts++;
+    var expected = (v.polarity === 'positive') ? v.polite : v.polite.slice(0, -2) + 'ません';
+    if (answer !== expected) {
+      el('feedback').textContent = 'Try again. Check the requested Positive / Negative form.';
+      el('feedback').className = 'feedback incorrect';
+      return;
+    }
+    if (attempts === 1) firstTry++;
+    var translation = normalEnglish(el('translation').value), message = 'Correct!';
+    if (translation) {
+      var accepted = false;
+      for (var i = 0; i < v.alternatives.length; i++) {
+        if (normalEnglish(v.alternatives[i]) === translation) { accepted = true; break; }
+      }
+      message += accepted ? ' Your translation is also correct.' : ' Suggested English translation: ' + v.meaning + '.';
+    }
+    el('feedback').textContent = message;
+    el('feedback').className = 'feedback correct';
+    el('polite').disabled = true; el('translation').disabled = true;
+    el('check').disabled = true; el('next').disabled = false;
+  }
+  function next() {
+    if (el('next').disabled) return;
+    if (index + 1 < round.length) { index++; show(); return; }
+    el('exercise').classList.add('hidden'); el('finish').classList.remove('hidden');
+    el('summary').textContent = 'Completed ' + round.length + ' verbs. Correct on the first attempt: ' + firstTry + ' / ' + round.length + '.';
+  }
+  el('check').addEventListener('click', check, false);
+  el('next').addEventListener('click', next, false);
+  var fields = [el('polite'), el('translation')];
+  for (var i = 0; i < fields.length; i++) {
+    fields[i].addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault();
+        if (!el('check').disabled) check(); else if (!el('next').disabled) next();
+      }
+    }, false);
+  }
+  el('restart').addEventListener('click', function () {
+    round = newRound(); index = 0; firstTry = 0;
+    el('exercise').classList.remove('hidden'); el('finish').classList.add('hidden'); show();
+  }, false);
+  show();
+}());
+</script>
+</body>
+</html>
