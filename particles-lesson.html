@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#273b62">
+<title>Particles and Sentences · Interactive Lesson</title>
+<style>
+:root{
+  --ink:#263650; --muted:#617089; --pink:#e7657a; --pink-dark:#c84f6a; --navy:#273b62; --lav:#f3f0ff; --soft:#fff7f6; --line:#ece8ef; --green:#2f8f66; --red:#c44758;
+  font-family:"Avenir Next","Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(circle at 0 0,#ffe1dd,transparent 34%),radial-gradient(circle at 100% 100%,#e6e0ff,transparent 33%),#f7f5f7}
+a{color:#445f93}
+main{max-width:980px;margin:auto;padding:20px 14px 56px}
+.back{display:inline-flex;margin:4px 0 10px;font-weight:700;text-decoration:none}
+header,section{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 28px rgba(39,59,98,.08);padding:22px;margin:16px 0}
+header{background:linear-gradient(135deg,var(--navy),#3f4674);color:#fff;position:relative;overflow:hidden}
+header::after{content:"✿";position:absolute;right:-8px;bottom:-50px;font-size:190px;opacity:.15;color:#ffbbbf;transform:rotate(-18deg)}
+small.kicker{color:#ffc0c8;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+h1{margin:10px 0 8px;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15}
+header p{max-width:700px;line-height:1.7;color:#e7ebf6;margin:0}
+h2{margin:0 0 12px;font-size:1.4rem;color:var(--navy)}
+p{line-height:1.6}
+.subtle{color:var(--muted)}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.stack{display:grid;gap:12px}
+.part-btn{width:100%;text-align:left;border:1px solid var(--line);background:#faf9fc;border-radius:18px;padding:15px 16px;cursor:pointer;font:inherit;color:var(--ink)}
+.part-btn strong{display:block;font-size:1.15rem;color:var(--navy)}
+.part-btn .mini{font-size:.92rem;color:var(--muted)}
+.part-btn.active{background:linear-gradient(135deg,#fff2f4,#f3f0ff);border-color:#dca0ae;box-shadow:0 0 0 2px #f9d2d9 inset}
+.card{background:#fcfbfe;border:1px solid var(--line);border-radius:22px;padding:18px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.badge{border-radius:999px;padding:6px 11px;font-size:.85rem;font-weight:800}.badge.pink{background:#ffe2e8;color:#b2415d}.badge.lav{background:#ece7ff;color:#56458f}.badge.green{background:#def4ea;color:#267154}
+.visual{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.examples{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.examples li{padding:11px 12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.jp{font-size:1.08rem;font-weight:800;color:var(--navy)}
+.en{display:block;color:var(--muted);font-size:.93rem;margin-top:4px}
+.switcher{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.switcher button,.quiz-choices button,.pill-btn,.link-btn{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:11px 14px;font-weight:800;min-height:44px;touch-action:manipulation}
+.switcher button{background:#edf1fb;color:#41588c}.switcher button.active{background:linear-gradient(135deg,#ec687b,#d65572);color:#fff}
+.note{margin-top:10px;background:#fffaf0;border:1px solid #f0dfb1;padding:12px 14px;border-radius:14px;color:#7a5e15}
+.quiz-box,.practice-box{background:#fcfbfe;border:1px solid var(--line);padding:18px;border-radius:18px}
+.quiz-choices{display:grid;gap:10px;margin-top:12px}.quiz-choices button{background:#f4f5fa;color:var(--ink);text-align:left}.quiz-choices button:hover{filter:brightness(.98)}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:14px;font-weight:700;min-height:52px}.feedback.ok{background:#e2f5ea;color:#246746}.feedback.no{background:#ffe5e8;color:#8b3346}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row.space{justify-content:space-between}
+.progress{height:10px;background:#ece8ef;border-radius:999px;overflow:hidden;flex:1;min-width:160px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#ec687b,#6d7ed6);width:0}
+.practice-question{font-size:1.18rem;font-weight:800;color:var(--navy);margin:4px 0 2px}
+.practice-choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pill-btn{background:#fff;border:2px solid #e8e4ed;color:var(--ink)}.pill-btn.active{border-color:#d55571;background:#fff3f6;color:#b53d5b}
+.link-btn{background:linear-gradient(135deg,#ec687b,#d65572);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.link-btn.secondary{background:linear-gradient(135deg,#6479ab,#4b6194)}
+summary{cursor:pointer;font-weight:800;color:var(--navy)}
+dl{display:grid;gap:12px}dt{font-weight:800;color:var(--navy)}dd{margin:0;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:800px){.grid,.visual{grid-template-columns:1fr}header,section{padding:18px}main{padding:14px 10px 42px}}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html" class="back">← Back to course home</a>
+<header>
+  <small class="kicker">Module 4 · Weeks 7–8</small>
+  <h1>Particles and Sentences</h1>
+  <p>Learn how to use the particles <strong>を</strong>, <strong>に</strong>, and <strong>で</strong>. Explore interactive visuals, complete a self-check, and then practise using particles in simple Japanese sentences.</p>
+</header>
+
+<section>
+  <h2>1. Knowledge & student ⇔ content interaction</h2>
+  <p class="subtle">Directions: Select a particle on the left. Study the picture, read the explanation, and check the examples. Then switch between <strong>positive</strong> and <strong>negative/contrastive</strong> sentence patterns at the bottom to see how the sentence meaning changes.</p>
+  <div class="grid">
+    <div class="stack" id="particleButtons"></div>
+    <div class="card">
+      <div class="row space"><h3 id="particleTitle" style="margin:0;font-size:1.35rem"></h3><div class="badges"><span class="badge pink" id="particleRole"></span><span class="badge lav" id="particleHint"></span></div></div>
+      <div class="visual">
+        <div id="particleVisual"></div>
+        <div>
+          <p id="particleText"></p>
+          <ul class="examples" id="particleExamples"></ul>
+          <div class="switcher" id="sentenceSwitch"></div>
+          <div class="note" id="sentenceNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Mini self-check</h2>
+  <p class="subtle">Answer the three questions to check your understanding before you move to the practice task.</p>
+  <div class="quiz-box">
+    <div class="row space"><strong id="quizProgress">Question 1 / 3</strong><div class="progress"><span id="quizBar"></span></div></div>
+    <p id="quizQuestion" class="practice-question"></p>
+    <div id="quizChoices" class="quiz-choices"></div>
+    <div id="quizFeedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="row" style="margin-top:12px"><button id="quizNext" class="link-btn secondary hidden" type="button">Next question</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Practice & assessment</h2>
+  <p class="subtle">Directions: Read each sentence and choose the correct particle. There are 6 questions. You will receive immediate feedback after each answer and a score at the end.</p>
+  <div class="practice-box" id="practiceBox">
+    <div class="row space"><strong id="practiceProgress">Item 1 / 6</strong><div class="progress"><span id="practiceBar"></span></div></div>
+    <p class="practice-question" id="practicePrompt"></p>
+    <p class="subtle" id="practiceHint"></p>
+    <div class="practice-choices" id="practiceChoices"></div>
+    <div id="practiceFeedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="row" style="margin-top:14px"><button id="practiceNext" type="button" class="link-btn secondary hidden">Next item</button></div>
+  </div>
+  <div class="practice-box hidden" id="practiceFinish">
+    <h3 style="margin-top:0">Great work!</h3>
+    <p id="practiceSummary"></p>
+    <div class="row"><button type="button" id="restartPractice" class="link-btn">Practice again</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Student ⇔ teacher interaction (optional)</h2>
+  <p>Join a short live grammar clinic in Zoom or Google Meet. Before class, complete the assessment above and write down one sentence you found difficult. During the live session, share your sentence in the chat, explain why you chose the particle, and listen to the teacher’s feedback. The teacher will model corrections, answer questions, and give brief individual feedback on common mistakes with <strong>を</strong>, <strong>に</strong>, and <strong>で</strong>.</p>
+</section>
+
+<section>
+  <h2>4. Student ⇔ student interaction</h2>
+  <p>Work in pairs in breakout rooms or on a shared call. Student A chooses a picture prompt and makes a sentence. Student B listens and checks whether the particle is correct. Then Student B gives a new prompt. Switch roles after each turn. Use the card below for 6 rounds.</p>
+  <details>
+    <summary>Open pair-work prompts</summary>
+    <ul class="examples" style="margin-top:12px">
+      <li><span class="jp">1. わたし / まいにち / がっこう / いく</span><span class="en">Say where you go every day.</span></li>
+      <li><span class="jp">2. パン / たべる</span><span class="en">Say what you eat.</span></li>
+      <li><span class="jp">3. としょかん / べんきょうする</span><span class="en">Say where you study.</span></li>
+      <li><span class="jp">4. しちじ / おきる</span><span class="en">Say what time you wake up.</span></li>
+      <li><span class="jp">5. バス / がっこう / いく</span><span class="en">Say how and where you go.</span></li>
+      <li><span class="jp">6. えいが / みる / うち</span><span class="en">Say what you watch and where you do it.</span></li>
+    </ul>
+  </details>
+</section>
+
+<section>
+  <h2>BRIDGE checklist</h2>
+  <dl>
+    <dt>B — Build: Yes</dt>
+    <dd>The interactive visuals, examples, and practice activities help students understand and use を, に, and で in simple sentences. The lesson directly supports the module objective of producing basic polite sentences with correct particles.</dd>
+    <dt>R — Research: Limited</dt>
+    <dd>Students review examples and compare uses of the particles, but this lesson does not require independent research beyond the provided content.</dd>
+    <dt>I — Innovate: Partly</dt>
+    <dd>Students create their own sentences during the pair task and in the live class. The website itself guides practice rather than asking learners to design a large original product.</dd>
+    <dt>D — Develop critical thinking: Yes</dt>
+    <dd>Students must decide which particle fits the meaning of each sentence, distinguish action from direction or location, and explain their choices.</dd>
+    <dt>G — Get together: Yes</dt>
+    <dd>The optional live teacher task and pair-work activity encourage real interaction with the teacher and classmates.</dd>
+    <dt>E — Expand technology skills: Yes</dt>
+    <dd>Learners use interactive web content, self-check quizzes, and online breakout-room speaking tasks, which strengthens their digital learning skills.</dd>
+  </dl>
+</section>
+</main>
+<script>
+(function(){
+  const particleData = [
+    {
+      char:'を',
+      title:'を — direct object',
+      role:'What receives the action?',
+      hint:'Think: what do you eat / watch / read?',
+      text:'Use を to mark the direct object of the verb — the thing that the action happens to.',
+      visual:`<svg viewBox="0 0 220 180" aria-hidden="true"><rect x="18" y="28" width="184" height="126" rx="20" fill="#fff3f6"/><circle cx="72" cy="82" r="28" fill="#ffb3bf"/><path d="M108 82h46" stroke="#d65572" stroke-width="10" stroke-linecap="round"/><path d="M142 66l21 16-21 16" fill="none" stroke="#d65572" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="146" y="56" width="34" height="52" rx="8" fill="#fff" stroke="#f3b8c5" stroke-width="4"/><text x="163" y="87" text-anchor="middle" font-size="22" font-weight="700" fill="#273b62">🍎</text><text x="72" y="88" text-anchor="middle" font-size="24" font-weight="700" fill="#273b62">たべる</text></svg>`,
+      examples:[
+        ['りんごを たべます。','I eat an apple.'],
+        ['えいがを みます。','I watch a movie.'],
+        ['ほんを よみます。','I read a book.']
+      ],
+      patterns:[
+        {label:'Positive sentence', note:'Use を before the direct object in a positive sentence: パンを たべます。'},
+        {label:'Negative / contrastive idea', note:'You can still keep を with the object in a negative sentence: パンを たべません。'}
+      ]
+    },
+    {
+      char:'に',
+      title:'に — destination / time',
+      role:'Where to? When?',
+      hint:'Think: destination, point in time, target person.',
+      text:'Use に for destinations, specific times, or the target of an action such as giving or meeting.',
+      visual:`<svg viewBox="0 0 220 180" aria-hidden="true"><rect x="18" y="28" width="184" height="126" rx="20" fill="#eef0ff"/><path d="M38 122c26-31 54-54 88-70" stroke="#6d7ed6" stroke-width="8" stroke-linecap="round" stroke-dasharray="7 9"/><path d="M112 44l26 5-18 20" fill="none" stroke="#6d7ed6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="134" y="44" width="44" height="60" rx="8" fill="#fff" stroke="#c5cef7" stroke-width="4"/><polygon points="156,32 130,48 182,48" fill="#9aa7ec"/><text x="156" y="83" text-anchor="middle" font-size="22" font-weight="700" fill="#273b62">学校</text><circle cx="58" cy="120" r="16" fill="#ffcf9b"/><rect x="48" y="136" width="20" height="17" rx="8" fill="#f3a86a"/></svg>`,
+      examples:[
+        ['がっこうに いきます。','I go to school.'],
+        ['しちじに おきます。','I wake up at seven.'],
+        ['せんせいに あいます。','I meet the teacher.']
+      ],
+      patterns:[
+        {label:'Positive sentence', note:'Use に to show a destination or time: しちじに おきます。'},
+        {label:'Negative / contrastive idea', note:'The particle stays the same in negative sentences: がっこうに いきません。'}
+      ]
+    },
+    {
+      char:'で',
+      title:'で — place of action / means',
+      role:'Where does the action happen? How?',
+      hint:'Think: place of activity or means/tool.',
+      text:'Use で for the place where an action happens, or for the tool / means used to do something.',
+      visual:`<svg viewBox="0 0 220 180" aria-hidden="true"><rect x="18" y="28" width="184" height="126" rx="20" fill="#effbf5"/><rect x="42" y="55" width="136" height="80" rx="12" fill="#fff" stroke="#bfe8d2" stroke-width="4"/><rect x="56" y="68" width="34" height="54" rx="8" fill="#d7f2e3"/><rect x="100" y="68" width="64" height="12" rx="5" fill="#d7f2e3"/><rect x="100" y="90" width="48" height="12" rx="5" fill="#d7f2e3"/><circle cx="157" cy="115" r="12" fill="#7ad2a3"/><text x="110" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#2f8f66">library / café / bus</text></svg>`,
+      examples:[
+        ['としょかんで べんきょうします。','I study at the library.'],
+        ['カフェで こーひーを のみます。','I drink coffee at a café.'],
+        ['バスで がっこうに いきます。','I go to school by bus.']
+      ],
+      patterns:[
+        {label:'Positive sentence', note:'Use で for the place where the action happens: うちで えいがを みます。'},
+        {label:'Negative / contrastive idea', note:'The place particle remains で in the negative: うちで えいがを みません。'}
+      ]
+    }
+  ];
+
+  const selfCheck = [
+    {q:'Which particle marks the direct object?', choices:['を','に','で'], correct:0, feedback:'Correct. を marks the thing that receives the action.'},
+    {q:'Which particle is best for a specific time?', choices:['を','に','で'], correct:1, feedback:'Correct. に is used with specific times like しちじに.'},
+    {q:'Which particle is used for the place where an action happens?', choices:['に','で','を'], correct:1, feedback:'Correct. で marks the place of an activity like としょかんで べんきょうします。'}
+  ];
+
+  const practiceItems = [
+    {prompt:'わたしは りんご ___ たべます。', answer:'を', hint:'Which particle marks the object?'},
+    {prompt:'まいにち がっこう ___ いきます。', answer:'に', hint:'Which particle shows destination?'},
+    {prompt:'としょかん ___ べんきょうします。', answer:'で', hint:'Which particle shows place of action?'},
+    {prompt:'しちじ ___ おきます。', answer:'に', hint:'Which particle shows specific time?'},
+    {prompt:'うち ___ えいがを みます。', answer:'で', hint:'The action happens at home.'},
+    {prompt:'ほん ___ よみません。', answer:'を', hint:'Which particle marks the thing read?'}
+  ];
+
+  const particleButtons = document.getElementById('particleButtons');
+  const particleTitle = document.getElementById('particleTitle');
+  const particleRole = document.getElementById('particleRole');
+  const particleHint = document.getElementById('particleHint');
+  const particleText = document.getElementById('particleText');
+  const particleVisual = document.getElementById('particleVisual');
+  const particleExamples = document.getElementById('particleExamples');
+  const sentenceSwitch = document.getElementById('sentenceSwitch');
+  const sentenceNote = document.getElementById('sentenceNote');
+
+  let currentParticle = 0;
+  let currentPattern = 0;
+
+  function renderButtons(){
+    particleButtons.innerHTML='';
+    particleData.forEach((item, idx)=>{
+      const btn=document.createElement('button');
+      btn.className='part-btn'+(idx===currentParticle?' active':'');
+      btn.type='button';
+      btn.innerHTML='<strong>'+item.char+'</strong><span class="mini">'+item.role+'</span>';
+      btn.addEventListener('click',()=>{currentParticle=idx;currentPattern=0;renderParticle();renderButtons();});
+      particleButtons.appendChild(btn);
+    });
+  }
+
+  function renderParticle(){
+    const item = particleData[currentParticle];
+    particleTitle.textContent = item.title;
+    particleRole.textContent = item.role;
+    particleHint.textContent = item.hint;
+    particleText.textContent = item.text;
+    particleVisual.innerHTML = item.visual;
+    particleExamples.innerHTML = '';
+    item.examples.forEach(([jp,en])=>{
+      const li=document.createElement('li');
+      li.innerHTML='<span class="jp">'+jp+'</span><span class="en">'+en+'</span>';
+      particleExamples.appendChild(li);
+    });
+    sentenceSwitch.innerHTML='';
+    item.patterns.forEach((pat,idx)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent=pat.label;
+      if(idx===currentPattern) b.classList.add('active');
+      b.addEventListener('click',()=>{currentPattern=idx;renderParticle();});
+      sentenceSwitch.appendChild(b);
+    });
+    sentenceNote.textContent = item.patterns[currentPattern].note;
+  }
+
+  renderButtons();
+  renderParticle();
+
+  let quizIndex = 0;
+  const quizProgress = document.getElementById('quizProgress');
+  const quizBar = document.getElementById('quizBar');
+  const quizQuestion = document.getElementById('quizQuestion');
+  const quizChoices = document.getElementById('quizChoices');
+  const quizFeedback = document.getElementById('quizFeedback');
+  const quizNext = document.getElementById('quizNext');
+
+  function renderQuiz(){
+    const item = selfCheck[quizIndex];
+    quizProgress.textContent = 'Question '+(quizIndex+1)+' / '+selfCheck.length;
+    quizBar.style.width = (((quizIndex)/selfCheck.length)*100)+'%';
+    quizQuestion.textContent = item.q;
+    quizChoices.innerHTML='';
+    quizFeedback.className='feedback hidden';
+    quizFeedback.textContent='';
+    quizNext.classList.add('hidden');
+    item.choices.forEach((choice, idx)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent=choice;
+      b.addEventListener('click',()=>{
+        const ok = idx === item.correct;
+        quizFeedback.textContent = ok ? item.feedback : 'Not quite. Review the explanation and try again mentally before continuing.';
+        quizFeedback.className='feedback '+(ok?'ok':'no');
+        Array.from(quizChoices.children).forEach(x=>x.disabled=true);
+        quizNext.classList.remove('hidden');
+        quizBar.style.width = (((quizIndex+1)/selfCheck.length)*100)+'%';
+      });
+      quizChoices.appendChild(b);
+    });
+  }
+  quizNext.addEventListener('click',()=>{
+    if(quizIndex < selfCheck.length-1){ quizIndex++; renderQuiz(); }
+    else {
+      quizQuestion.textContent='Self-check complete!';
+      quizChoices.innerHTML='';
+      quizFeedback.textContent='You are ready for the practice task.';
+      quizFeedback.className='feedback ok';
+      quizNext.classList.add('hidden');
+    }
+  });
+  renderQuiz();
+
+  const particles = ['を','に','で'];
+  let practice = [];
+  let practiceIndex = 0;
+  let score = 0;
+  const practiceBox = document.getElementById('practiceBox');
+  const practiceFinish = document.getElementById('practiceFinish');
+  const practiceProgress = document.getElementById('practiceProgress');
+  const practiceBar = document.getElementById('practiceBar');
+  const practicePrompt = document.getElementById('practicePrompt');
+  const practiceHint = document.getElementById('practiceHint');
+  const practiceChoices = document.getElementById('practiceChoices');
+  const practiceFeedback = document.getElementById('practiceFeedback');
+  const practiceNext = document.getElementById('practiceNext');
+  const practiceSummary = document.getElementById('practiceSummary');
+  const restartPractice = document.getElementById('restartPractice');
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+
+  function startPractice(){
+    practice = practiceItems.slice();
+    practiceIndex = 0;
+    score = 0;
+    practiceBox.classList.remove('hidden');
+    practiceFinish.classList.add('hidden');
+    renderPractice();
+  }
+
+  function renderPractice(){
+    const item = practice[practiceIndex];
+    practiceProgress.textContent = 'Item '+(practiceIndex+1)+' / '+practice.length;
+    practiceBar.style.width = ((practiceIndex/practice.length)*100)+'%';
+    practicePrompt.textContent = item.prompt;
+    practiceHint.textContent = item.hint;
+    practiceChoices.innerHTML='';
+    practiceFeedback.className='feedback hidden';
+    practiceFeedback.textContent='';
+    practiceNext.classList.add('hidden');
+    shuffle(particles).forEach(p=>{
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='pill-btn';
+      btn.textContent=p;
+      btn.addEventListener('click',()=>{
+        Array.from(practiceChoices.children).forEach(x=>x.disabled=true);
+        btn.classList.add('active');
+        const ok = p === item.answer;
+        if(ok) score++;
+        practiceFeedback.textContent = ok ? 'Correct! '+item.answer+' is the best particle here.' : 'Not quite. The correct particle is '+item.answer+'.';
+        practiceFeedback.className = 'feedback '+(ok?'ok':'no');
+        practiceNext.classList.remove('hidden');
+        practiceBar.style.width = (((practiceIndex+1)/practice.length)*100)+'%';
+      });
+      practiceChoices.appendChild(btn);
+    });
+  }
+
+  practiceNext.addEventListener('click',()=>{
+    if(practiceIndex < practice.length-1){ practiceIndex++; renderPractice(); }
+    else {
+      practiceBox.classList.add('hidden');
+      practiceFinish.classList.remove('hidden');
+      practiceSummary.textContent = 'You answered '+score+' out of '+practice.length+' correctly. Repeat the task if you want more practice.';
+    }
+  });
+  restartPractice.addEventListener('click',startPractice);
+  startPractice();
+})();
+</script>
+</body>
+</html>
